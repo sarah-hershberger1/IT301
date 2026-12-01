@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student</title>
+</head>
+
+<body>
+    <h2 id="studentName"></h2>
+    <p>Grade: <span id="studentGrade"></span></p>
+
+    <h3>Test Your Input</h3>
+
+    <textarea id="studentInput" rows="3" cols="50" placeholder="Enter something here"></textarea>
+
+    <button id="showInput">Display Input</button>
+
+    <div id="output"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+    <script>
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBdPqi4AWUz1OkQRDzXCZyNgD_nPfv3rcg",
+            authDomain: "lab17-749f0.firebaseapp.com",
+            projectId: "lab17-749f0",
+            storageBucket: "lab17-749f0.firebasestorage.app",
+            messagingSenderId: "718486967844",
+            appId: "1:718486967844:web:84bac393f8e26d6d5a2ab1"
+        };
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Connect to Firestore
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        auth.onAuthStateChanged(async function (user) {
+
+            if (user === null) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                const snapshot = await db.collection("students")
+                    .doc(user.uid)
+                    .get();
+
+                if (snapshot.exists) {
+                    document.getElementById("studentName")
+                        .textContent = snapshot.data().name;
+
+                    document.getElementById("studentGrade")
+                        .textContent = snapshot.data().grade;
+                } else {
+                    console.log("Student record not found.");
+                }
+
+            } catch (error) {
+                console.error(error);
+            }
+            document.getElementById("showInput").addEventListener("click", function () {
+                const input = document.getElementById("studentInput").value;
+                document.getElementById("output").textContent = input;
+            });
+        });
+    </script>
+</body>
+
+</html>
