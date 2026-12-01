@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+
+<body>
+    <form>
+        <label for="email">Email: </label>
+        <input type="email" id="email">
+
+        <br>
+        <br>
+
+        <label for="password">Password: </label>
+        <input type="password" id="password">
+
+        <br>
+        <br>
+
+        <!--By default, button type is to submit the page-->
+        <button type="button" id="log">Log in</button>
+    </form>
+
+    <p id="message"></p>
+
+    <!--For Firebase:-->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+    <script>
+        //did alt shift f and it worked for properly indenting everything
+        //Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBdPqi4AWUz1OkQRDzXCZyNgD_nPfv3rcg",
+            authDomain: "lab17-749f0.firebaseapp.com",
+            projectId: "lab17-749f0",
+            storageBucket: "lab17-749f0.firebasestorage.app",
+            messagingSenderId: "718486967844",
+            appId: "1:718486967844:web:84bac393f8e26d6d5a2ab1"
+        };
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Connect to Firestore
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const log = document.getElementById('log');
+        const message = document.getElementById('message');
+
+        // Need async so everything can wait until we actually get the data
+        log.addEventListener('click', async () => {
+            try {
+                // Promise can either can executed or rejected. cred is a promise.
+                // if everything is correct, run this.
+                const cred = await auth.signInWithEmailAndPassword(
+                    email.value.trim(), password.value);
+                const uid = cred.user.uid;
+                const userDoc = await db.collection("users").doc(uid).get();
+                const role = userDoc.data().role;
+                if (role === "faculty") {
+                    window.location.href = "faculty.html";
+                } else {
+                    window.location.href = "student.html";
+                }
+                // like console.log but more organized: table.log
+                console.table(cred);
+                console.log(cred.user.uid);
+                // if an error happens, run this.
+            } catch (error) {
+                message.textContent = "Login failed. Check your details.";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
