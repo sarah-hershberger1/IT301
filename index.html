@@ -1,31 +1,219 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+<!DOCTYPE html>
+<html lang="en">
 
-.silly-cat{
-    font-weight:700;
-    font-style:italic;
-}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT301 Labs and Projects</title>
+    <link rel="stylesheet" href="main-style.css">
 
-#lab{
-    background-color: yellow;
-    font-style: oblique;
-}
+    <style>
+        body {
+            background-color: lightblue;
+        }
+    </style>
+</head>
 
-#lab-section{
-    border: 2px solid gray;
-    border-radius: 4px;
-    border-color:gray;
-    background-color: white;
-}
+<body>
+    <header>
+        <h1>IT301 Labs and Projects</h1>
+    </header>
 
-#about-me{
-    list-style-type: armenian;
-}
+    <nav aria-label="Course navigation">
+        <a href="#lab-section">Labs</a> |
+        <a href="#project1">Project 1</a> |
+        <a href="#project2">Project 2</a>
+    </nav>
 
-.article{
-text-align: center;
-}
+    <main>
+        <section id="lab-section">
+            <h2>List of Labs</h2>
 
-.lab {
-    background-color: yellow;
-    font-style: oblique;
-}
+            <ol>
+                <li>
+                    <span class="lab">Lab 1:</span>
+                    Create and publish your website using GitHub.
+                </li>
+
+                <li>
+                    <span class="lab">Lab 2:</span>
+                    Add more content to your website.
+                </li>
+
+                <li>
+                    <a href="styling%20with%20CSS.html">
+                        <span class="lab">Lab 3:</span>
+                        Add hyperlinks to your website.
+                    </a>
+                </li>
+
+                <li>
+                    <span class="lab">Lab 4:</span>
+                    Style the content of your website using CSS.
+                </li>
+
+                <li>
+                    <a href="lab5-letter.html">
+                        <span class="lab">Lab 5:</span> Letter.
+                    </a>
+                </li>
+
+                <li>
+                    <a href="lab6-flex_box.html">
+                        <span class="lab">Lab 6:</span> Flex box.
+                    </a>
+                </li>
+
+                <li>
+                    <a href="lab7.html">
+                        <span class="lab">Lab 7:</span> Masonry.
+                    </a>
+                </li>
+
+                <li>
+                    <a href="lab8.html">
+                        <span class="lab">Lab 8:</span> CSS Position.
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Link to the original RhythmiKitty website. -->
+        <section id="project1">
+            <h2>Project 1: RhythmiKitty Website</h2>
+
+            <p>Title: RhythmiKitty</p>
+
+            <p>
+                Audience: Anyone who is passionate about exploring
+                and listening to rap, jazz, hip-hop, rock,
+                and similar music.
+            </p>
+
+            <p>
+                Brief description: Discover songs and albums
+                to listen to and rate.
+            </p>
+
+            <p>
+                <a href="project/index.html">
+                    Open the RhythmiKitty Home Page
+                </a>
+            </p>
+        </section>
+
+        <!-- Open the database application's sign-in and library page. -->
+        <section id="project2">
+            <h2>Project 2: RhythmiKitty Song Library</h2>
+
+            <p>
+                Sign in to save songs, add ratings and reviews,
+                edit or delete your records, and search your
+                private music library.
+            </p>
+
+            <p>
+                You can also view your song count, average rating,
+                and highest-rated songs.
+            </p>
+
+            <p>
+                <a href="project/Search.html">
+                    Open the Song Library / Sign In
+                </a>
+            </p>
+        </section>
+
+        <section>
+            <h2><span class="article">Article Section</span></h2>
+
+            <article>
+                <h3>Header</h3>
+
+                <p>Here is a section in the website.</p>
+
+                <p>
+                    All of this is in an article.<br>
+                    Want another link? Click here, it's not spam:
+                    <a href="https://jmusports.com/sports/football/schedule">
+                        I promise.
+                    </a>
+                </p>
+
+                <label for="practice-text">Practice text:</label>
+                <textarea name="head" id="practice-text">hello!</textarea>
+
+                <p><i>Text below everything.</i></p>
+                <p><small>so tiny!</small></p>
+
+                <p>
+                    V here is a
+                    <span class="silly-cat">silly cat</span>
+                    below V
+                </p>
+
+                <img
+                    src="https://i.ytimg.com/vi/SQJrYw1QvSQ/maxresdefault.jpg"
+                    alt="A silly cat"
+                    width="200">
+            </article>
+
+            <article>
+                <h3>JMU Website</h3>
+
+                <p>
+                    <a href="https://www.jmu.edu/index.shtml">
+                        Here is the JMU website.
+                    </a>
+                </p>
+            </article>
+        </section>
+
+        <section>
+            <header>
+                <h2>Here is the header for my aside section</h2>
+            </header>
+
+            <article>
+                <h3>My Article</h3>
+                <p><i>I have an article.</i></p>
+            </article>
+
+            <p><small>Small aside section over here.</small></p>
+        </section>
+
+        <section>
+            <h2>About Me</h2>
+
+            <aside>
+                <p>Here is the aside section with random information.</p>
+
+                <ul id="about-me">
+                    <li>
+                        <p>
+                            My name is Sarah and I like cats and dogs.
+                            I'm from northern Virginia. I am an IT major
+                            and will be a CIS minor soon.
+                        </p>
+                    </li>
+
+                    <li>
+                        <p>
+                            I like to read, draw, listen to and collect
+                            music, including burning CDs, etc.
+                            I also like to play sports.
+                            I've played volleyball, basketball, lacrosse,
+                            dance, boxing, taekwondo, and horseback riding.
+                        </p>
+                    </li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <p>Footer</p>
+    </footer>
+</body>
+
+</html>
