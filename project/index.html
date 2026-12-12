@@ -1,114 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="main-style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RhythmiKitty - Home</title>
-    <link rel="stylesheet" href="css/RhythmiKitty.css">
+    <title>IT301 Labs and Projects</title>
 </head>
-<body>
-    <header>
-        <h1>
-            <span class="music-note1">♫</span>
-            <span class="wobbly-title"><span>R</span><span>h</span><span>y</span><span>t</span><span>h</span><span>m</span><span>i</span><span>K</span><span>i</span><span>t</span><span>t</span><span>y</span></span>
-            <span class="music-note2">♫</span>
-        </h1>
 
-        <img id="headphone-cat" src="images/cat.png" alt="Black cat wearing headphones">
-
-        <!-- Allows visitors to pause the moving title and music notes. -->
-            <label class="animation-control" for="pause-animation">
-            <input type="checkbox" id="pause-animation">
-            Pause animation
-        </label>
-
+<style>
+    body {
+        background-color: lightblue;
+    }
+</style>
+<main>
         <nav>
-            <ul>
-                <li><a class="active" href="index.html">Home</a></li>
-                <li><a href="Search.html">Search</a></li>
-                <li><a href="MoreSongInfo.html">More Song Info</a></li>
-                <li><a href="Discover.html">Discover</a></li>
-                <li><a href="MusicForCats.html">Music for Cats</a></li>
-            </ul>
+            Here is the navigation feature.
         </nav>
-    </header>
+        <header>
+            <h1>Here is the main header</h1>
+        </header>
+<body>
+    <br>
+    <section id="lab-section">
+        <h2>List of labs</h2>
+        <ol>
+            <li><span id="lab"> Lab 1:</span> Create and publish your website using GitHub.</li>
+            <li><span id="lab"> Lab 2:</span> Add more content to your website.</li>
+            <li><a href="styling with CSS.html"><span id="lab"> Lab 3:</span> Add hyperlinks to your website. </a></li>
+            <li><span id="lab"> Lab 4:</span> Style the content of your website using CSS.</li>
+            <li><a href="lab5-letter.html"><span id="lab"> Lab 5:</span>Letter.</li>
+            <li><a href="lab6-flex_box.html"><span id="lab"> Lab 6:</span> Flex box.</a></li>
+            <li><a href="lab7.html"><span id="lab"> Lab 7:</span> Masonry</a></li>
+            <li><a href="lab8.html"><span id="lab"> Lab 8:</span> CSS Position</a></li>
+        </ol>
+        </section>
+    <section id="project1">
+        <p>Title: RhythmiKitty</p>
+        <p>Audience: Anyone who is passionate about exploring and listening to rap, jazz, hip-hop, rock, similar music.</p>
+        <p>Brief description of what the website does: Discover songs, albums to listen to and rate.</p>
+    </section>
+    <section>
+        <h2><span class="article">Article Section</span></h2>
+        <article>
+        <p>Here is a section in the website.</p>
+        <p>All of this is in an article. <br> want another link? click here, it's not spam <a href="https://jmusports.com/sports/football/schedule"><h6> I promise</h6></a></p>
+    <br>
 
-    <main>
-        <p>Hi animal and music lovers, welcome to my website! It is currently being built.</p>
-        <h2>Some Interesting Songs</h2>
+    <h1>Header</h1>
+    <textarea name="head" id="1">hello!</textarea>
+    <br>
+    <p><i>Text below everything.</i></p>
+    <h6>so tiny!</h6>
+    <p>V  here is a <span class=silly-cat>silly cat</span> below  V</p>
 
-        <div class="song-area">
-            <button
-                type="button"
-                class="leftArrow"
-                aria-label="Scroll songs left"
-                onclick="document.querySelector('.songs').scrollBy(-250, 0)">
-                ➜
-            </button>
+    <img src="https://i.ytimg.com/vi/SQJrYw1QvSQ/maxresdefault.jpg" alt="this is a kitty" style="width: 200px; height: auto;">
+        </article>
 
-            <div class="songs">
-                <div class="song">
-                    <!--eventually there will be album images with .lrc files when hovering over,
-        and the user will be able to rate the song themselves too.-->
-                    <h3>Song Title</h3>
-                    <div class="song-box">Album cover.</div>
-                    <p>A quick description of the song.</p>
-                    <p>★★★★☆ — 4/5</p>
-                    <a class="details-button" href="MoreSongInfo.html">More details</a>
-                </div>
+        <article>
+            <a href="https://www.jmu.edu/index.shtml">Here is the JMU website.</a>
+        </article>
+    </section>
 
-                <div class="song">
-                    <h3>Song Title</h3>
-                    <div class="song-box">Album cover.</div>
-                    <p>A quick description of the song.</p>
-                    <p>★★★★☆ — 4/5</p>
-                    <a class="details-button" href="MoreSongInfo.html">More details</a>
-                </div>
+    <br>
+    <section>
+        <header>Here is the header for my aside section</header>
+        <br>
+        <article><p><i>I have an article</i></p></i></article>
+        <p><h6> Small aside section over here </h6></p>
+    </section>
 
-                <div class="song">
-                    <h3>Song Title</h3>
-                    <div class="song-box">Album cover.</div>
-                    <p>A quick description of the song.</p>
-                    <p>★★★★☆ — 4/5</p>
-                    <a class="details-button" href="MoreSongInfo.html">More details</a>
-                </div>
+    <section>
+    <aside>
+        <p> Here is the aside section with random information.</p>
+        <ul id="about-me">
+            <li><p>My name is Sarah and I like cats and dogs. I'm from northern Virginia. I am an IT major and will be a CIS minor soon.</p></li>
+            <li><p>I like to read, draw, listen to and collect music, including burning CDs, etc. I also like to play sports.
+                I've played volleyball, basketball, lacrosse, dance, boxing, taekwondo, and horseback riding. </p></li>
+        </ul>
+    </aside>
+    </section>
 
-                <div class="song">
-                    <h3>Song Title</h3>
-                    <div class="song-box">Album cover.</div>
-                    <p>A quick description of the song.</p>
-                    <p>★★★★☆ — 4/5</p>
-                    <a class="details-button" href="MoreSongInfo.html">More details</a>
-                </div>
-
-                <div class="song">
-                    <h3>Song Title</h3>
-                    <div class="song-box">Album cover.</div>
-                    <p>A quick description of the song.</p>
-                    <p>★★★★☆ — 4/5</p>
-                    <a class="details-button" href="MoreSongInfo.html">More details</a>
-                </div>
-            </div>
-
-            <button
-                type="button"
-                class="rightArrow"
-                aria-label="Scroll songs right"
-                onclick="document.querySelector('.songs').scrollBy(250, 0)">
-                ➜
-            </button>
-        </div>
-
-        <h2>About RhythmiKitty</h2>
-        <p>
-            I made this website because I like both cats and music. I have a whole music library downloaded on my homelab
-            using my Raspberry Pi 3, on PlexAmp, with proper tagging and .lrc files. I thought it would be a good idea
-            to make this into a website.
-        </p>
-    </main>
-    <!-- Shared page footer. -->
-    <footer>
-        <p>RhythmiKitty by Sarah Hershberger</p>
-    </footer>
+    <footer> footer </footer>
 </body>
+</main>
 </html>
