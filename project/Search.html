@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RhythmiKitty - Search</title>
     <link rel="stylesheet" href="css/RhythmiKitty.css">
 </head>
+
 <body>
     <!-- Skip the repeated header and navigation when using a keyboard. -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header>
         <h1>
             <span class="music-note1">♫</span>
-            <span class="wobbly-title"><span>R</span><span>h</span><span>y</span><span>t</span><span>h</span><span>m</span><span>i</span><span>K</span><span>i</span><span>t</span><span>t</span><span>y</span></span>
+            <span
+                class="wobbly-title"><span>R</span><span>h</span><span>y</span><span>t</span><span>h</span><span>m</span><span>i</span><span>K</span><span>i</span><span>t</span><span>t</span><span>y</span></span>
             <span class="music-note2">♫</span>
         </h1>
 
         <img id="headphone-cat" src="images/cat.png" alt="Black cat wearing headphones">
 
         <!-- Allows visitors to pause the moving title and music notes. -->
-            <label class="animation-control" for="pause-animation">
+        <label class="animation-control" for="pause-animation">
             <input type="checkbox" id="pause-animation">
             Pause animation
         </label>
@@ -27,7 +31,9 @@
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a class="active" href="Search.html">Search</a></li>
+                <li>
+                    <a class="active" href="Search.html" aria-current="page">Search</a>
+                </li>
                 <li><a href="MoreSongInfo.html">More Song Info</a></li>
                 <li><a href="Discover.html">Discover</a></li>
                 <li><a href="MusicForCats.html">Music for Cats</a></li>
@@ -36,48 +42,156 @@
     </header>
 
     <main class="search-page" id="main-content" tabindex="-1">
-        <!--You told me that I can use AI to build the DB for now for the JS, so I did that in Search.js-->
         <h2>Song Library</h2>
         <p>Explore the collection by song title, artist, or genre.</p>
 
-        <div class="library-box">
+
+
+        <section class="library-box">
+            <h2>Your Account</h2>
+
+            <p id="account-status" role="status">
+                Checking sign-in...
+            </p>
+
+            <form id="account-form">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" minlength="6"
+                    required>
+
+                <button type="submit" id="sign-in">Sign In</button>
+                <button type="submit" id="create-account">
+                    Create Account
+                </button>
+            </form>
+
+            <button type="button" id="guest-mode" hidden>
+                Sign Out
+            </button>
+
+            <p id="account-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- The same form is used for adding and editing songs. -->
+        <section class="library-box">
+            <h2 id="form-heading">Add or Edit a Song</h2>
+
+            <p>
+                Sign in to manage your private song library.   Only you can view, edit, and delete your saved songs.
+            </p>
+
+            <form id="song-form">
+                <label for="title">Song title (required)</label>
+                <input type="text" id="title" name="title" maxlength="200" required>
+
+                <label for="artist">Artist (required)</label>
+                <input type="text" id="artist" name="artist" maxlength="200" required>
+
+                <label for="album">Album</label>
+                <input type="text" id="album" name="album" maxlength="200">
+
+                <label for="genre">Genre (required)</label>
+                <input type="text" id="genre" name="genre" maxlength="100" required>
+
+                <label for="rating">Rating (1 to 5, optional)</label>
+                <input type="number" id="rating" name="rating" min="1" max="5" step="1">
+
+                <label for="review">Review</label>
+                <input type="text" id="review" name="review" maxlength="2000"
+                    placeholder="What do you think of this song?">
+
+                <button type="submit" id="add-song" disabled>
+                    Add Song
+                </button>
+
+                <button type="button" id="save-changes" disabled>
+                    Save Changes
+                </button>
+
+                <button type="reset" id="clear-form">
+                    Clear
+                </button>
+            </form>
+
+            <p id="song-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Search and filter the songs retrieved from Firestore. -->
+        <section class="library-box">
+            <h2>Search Songs</h2>
+
             <form id="song-search">
                 <label for="search-input">Find a song:</label>
 
-                <input
-                    type="search"
-                    id="search-input"
-                    name="search"
-                    placeholder="Title, artist, or genre"
-                    required>
+                <input type="search" id="search-input" name="search" placeholder="Title, artist, or genre">
 
                 <button type="submit">Search</button>
             </form>
 
-            <p id="result-count" role="status" aria-live="polite"></p>
+            <div>
+                <label for="rating-filter">Minimum rating:</label>
+                <select id="rating-filter" name="rating-filter">
+                    <option value="">Any rating</option>
+                    <option value="1">1 or higher</option>
+                    <option value="2">2 or higher</option>
+                    <option value="3">3 or higher</option>
+                    <option value="4">4 or higher</option>
+                    <option value="5">5 only</option>
+                </select>
+            </div>
+
+            <button type="button" id="refresh-songs">
+                Refresh Songs
+            </button>
+
+            <p id="result-count" role="status" aria-live="polite">
+                Loading songs...
+            </p>
 
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>Song Title</th>
-                            <th>Artist</th>
-                            <th>Genre</th>
-                            <th>Details</th>
+                            <th scope="col">Song Title</th>
+                            <th scope="col">Artist</th>
+                            <th scope="col">Album</th>
+                            <th scope="col">Genre</th>
+                            <th scope="col">Rating</th>
+                            <th scope="col">Details and Actions</th>
                         </tr>
                     </thead>
 
+                    <!-- JavaScript creates the song rows here. -->
                     <tbody id="song-results"></tbody>
                 </table>
             </div>
-        </div>
+        </section>
+
+        <!-- Statistics use all saved records, not just search results. -->
+        <!-- Statistics use all songs in the signed-in user's library. -->
+        <section class="library-box" id="song-statistics">
+            <h2>My Song Statistics</h2>
+
+            <p>
+                Averages exclude unrated songs.
+                Search filters do not change these statistics.
+            </p>
+
+            <p id="my-stats" role="status" aria-live="polite">
+                Sign in to see your statistics.
+            </p>
+        </section>
     </main>
 
-    <script src="js/Search.js"></script>
+    <script type="module" src="js/Search.js"></script>
 
-        <!-- Shared page footer. -->
+    <!-- Shared page footer. -->
     <footer>
         <p>RhythmiKitty by Sarah Hershberger</p>
     </footer>
 </body>
+
 </html>
