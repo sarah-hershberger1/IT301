@@ -24,3 +24,8 @@
 .article{
 text-align: center;
 }
+
+.lab {
+    background-color: yellow;
+    font-style: oblique;
+}
