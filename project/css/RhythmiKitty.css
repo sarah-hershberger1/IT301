@@ -837,3 +837,140 @@ body:has(#pause-animation:checked) .music-note2 {
         scroll-behavior: auto;
     }
 }
+
+
+
+/*___________________________________________________________________________*/
+/*                        P2-3 STUFF TO LOOK PRETTIER                        */
+/* Add/Edit Song form */
+#song-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 12px;
+
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#song-form label {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #0e0248;
+}
+
+#song-form input {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 12px;
+    border: 2px solid #433878;
+    border-radius: 6px;
+    background-color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #0e0248;
+}
+
+#song-form input::placeholder {
+    color: #626277;
+}
+
+#song-form input:focus-visible {
+    outline: 3px solid #0e0248;
+    outline-offset: 3px;
+}
+
+#song-form button {
+    margin-top: 16px;
+    padding: 12px;
+}
+
+#song-form button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Responsive form: stack the buttons on small screens. */
+@media (max-width: 600px) {
+    #song-form {
+        grid-template-columns: 1fr;
+    }
+
+    #song-form button {
+        margin-top: 6px;
+    }
+}
+
+/* Song statistics */
+#song-statistics {
+    gap: 12px;
+}
+
+#song-statistics h3 {
+    color: #433878;
+    margin-top: 10px;
+}
+
+#song-statistics p {
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+
+/* Sign-in form */
+#account-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#account-form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+
+    border: 2px solid #433878;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#account-form label {
+    margin-top: 8px;
+}
+
+/* Hide the email/password form after signing in. */
+#account-form[hidden] {
+    display: none;
+}
+
+/* Highlight the signed-in message. */
+#account-status.signed-in {
+    padding: 14px;
+    background-color: #edf3ff;
+    border: 2px solid #433878;
+    border-radius: 6px;
+
+    color: #0e0248;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
