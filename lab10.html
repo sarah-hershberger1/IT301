@@ -1,11 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Lab 10</title>
 </head>
+
 <body>
-    <script src="lab10.js"></script>
+    <h1>Lab 10: Tip Calculator</h1>
+    <script>
+        let i = 0;
+        let bill_total = ""
+
+        do {
+            bill_total = prompt('Total bill amount: ');
+            if (Number(bill_total) == NaN) {
+                alert('Please enter a number.');
+            } else if (Number(bill_total) <= 0) {
+                alert('Please enter a number > 0');
+            } else if (Number(bill_total) == null) {
+                alert('Please enter a number');
+            } else {
+                i += 1;
+            };
+        } while (i < 1);
+        let bill_int = Number(bill_total);
+        let tip = 0.1 * bill_int;
+        console.log(`bill int: ${bill_int}`);
+        console.log(`tip: ${tip}`);
+        document.write(`For a bill of $${bill_int}, the tip should be $${tip}`);
+    </script>
 </body>
+
 </html>
