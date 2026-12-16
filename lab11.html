@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice - Lab 11: Mouse Events</title>
+</head>
+<body>
+    <button id="button">"Click Me! 😊"</button>
+    <div>
+    </div>
+    <style>
+        *{
+            background-color: black;
+        }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button {
+            background-color: lightblue;
+            font-size: 20px;
+            size: 15px 20px;
+            padding: 5px;
+        }
+        div {
+            height: 75vh;
+        }
+    </style>
+    <script>
+        button.addEventListener('mouseenter', () => {
+            button.style.backgroundColor = 'yellow';
+            button.textContent = 'Do not click! 😠'
+            button.style.rotate = '20deg';
+            button.style.fontSize = '50px';
+        });
+        button.addEventListener('mouseleave', () => {
+            button.style.backgroundColor = 'lightgreen';
+            button.textContent = 'Phew! 😌'
+            button.style.rotate = '';
+            button.style.fontSize = '';
+        })
+        button.addEventListener('dblclick', () => {
+            button.style.backgroundColor = 'pink';
+            button.textContent = 'Double trouble! 🤩';
+            button.style.rotate = '20deg';
+            button.style.fontSize = '';
+        })
+        div.addEventListener('mousemove', () => {
+            button.style.backgroundColor = 'lightblue';
+            button.textContent = 'I see you! 👀'
+            button.style.rotate = '-10deg';
+            button.style.fontSize = '';
+        })
+
+    </script>
+</body>
+</html>
